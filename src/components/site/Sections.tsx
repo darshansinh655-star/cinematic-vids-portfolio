@@ -1,5 +1,5 @@
 import { Camera, Scissors, Palette, Clapperboard } from "lucide-react";
-import portrait from "@/assets/portrait.jpg";
+import aboutImage from "@/assets/about-camera-sunset.jpg";
 
 const SERVICES = [
   { icon: Camera, title: "Cinematography & Video Shooting", text: "Thoughtful framing, natural light and steady motion for footage that feels like film." },
@@ -70,7 +70,7 @@ export function About() {
   return (
     <section id="about" className="mx-auto grid max-w-6xl scroll-mt-24 items-center gap-10 px-4 py-24 sm:px-6 md:grid-cols-2">
       <div className="reveal relative">
-        <img src={portrait} alt="Portrait of Mayur, cinematographer" loading="lazy" className="aspect-[3/4] w-full rounded-md object-cover" />
+        <img src={aboutImage} alt="Hand holding a camera against a golden sunset over the sea" width={626} height={417} loading="lazy" className="aspect-[3/2] w-full rounded-md object-cover" />
         <div className="absolute -bottom-4 -right-4 -z-10 size-full rounded-md border border-primary/50" aria-hidden />
       </div>
       <div>
