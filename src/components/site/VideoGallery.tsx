@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Play } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { vimeoThumbnail, type Project } from "./data";
+import { VimeoPlayer } from "./VimeoPlayer";
 
 function VideoCard({ project, onPlay }: { project: Project; onPlay: () => void }) {
   return (
@@ -50,15 +51,10 @@ export function VideoGallery({ projects }: { projects: Project[] }) {
               <DialogTitle className="sr-only">{open.title}</DialogTitle>
               <DialogDescription className="sr-only">{open.category} Vimeo video</DialogDescription>
               <div className="aspect-[9/16] h-[85vh] max-w-[calc(100vw-1.5rem)]">
-                <iframe
+                <VimeoPlayer
                   key={open.vimeoId}
-                  className="size-full"
-                  src={`https://player.vimeo.com/video/${open.vimeoId}?autoplay=1&title=0&byline=0&portrait=0`}
+                  vimeoId={open.vimeoId}
                   title={open.title}
-                  sandbox="allow-scripts allow-presentation allow-popups allow-forms"
-                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
                 />
               </div>
             </>

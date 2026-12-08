@@ -50,3 +50,4 @@ Common findings:
 - Single-page site: sections live in src/components/site/*, composed in src/routes/index.tsx. Why: the user asked for one scrolling page.
 - Portfolio projects, contact links and the hero video URL live only in src/components/site/data.ts. Why: the owner swaps content in one place.
 - Scroll fade-ins use the `.reveal` class observed in index.tsx; above-the-fold content uses `.hero-in` CSS animation so it shows before hydration.
+- Vimeo embeds use the shared browser-mounted VimeoPlayer with a fixed Vimeo origin and numeric video IDs, without an iframe sandbox; why: Vimeo security verification requires its real cross-origin identity, and cleanup stops playback when the modal closes.
