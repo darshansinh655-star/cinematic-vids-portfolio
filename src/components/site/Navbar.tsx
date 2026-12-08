@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Phone } from "lucide-react";
 import { PHONE_HREF } from "./data";
 
-const LINKS = ["Work", "Services", "Process", "About", "Contact"];
+const LINKS = ["Work", "Services", "Process", "About", "Contact", "BTS"];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);

@@ -31,7 +31,7 @@ export function Contact() {
         </a>
       </div>
       <div className="reveal mt-8 flex flex-col items-center gap-2 text-muted-foreground">
-        <a href={PHONE_HREF} className="hover:text-primary">+91 {PHONE_DISPLAY}</a>
+        <a href={PHONE_HREF} className="hover:text-primary">{PHONE_DISPLAY}</a>
         <div className="flex items-center gap-2">
           <span>{EMAIL}</span>
           <button type="button" onClick={() => void copy()} className="rounded-full p-1.5 hover:text-primary" aria-label="Copy email address">

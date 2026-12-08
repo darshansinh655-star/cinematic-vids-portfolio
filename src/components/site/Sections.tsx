@@ -5,7 +5,7 @@ const SERVICES = [
   { icon: Camera, title: "Cinematography & Video Shooting", text: "Thoughtful framing, natural light and steady motion for footage that feels like film." },
   { icon: Scissors, title: "Professional Editing", text: "Pacing, rhythm and sound design that keep viewers watching to the last frame." },
   { icon: Palette, title: "Cinematic Color Grading", text: "Moody, consistent looks crafted in DaVinci Resolve to set the emotion." },
-  { icon: Clapperboard, title: "Complete Video Production", text: "Reels, ads and short films, handled end to end from idea to delivery." },
+  { icon: Clapperboard, title: "Complete Video Production", text: "Reels, events and short videos, handled end to end from idea to delivery." },
 ];
 const STEPS = ["Understand Your Vision", "Plan the Shoot", "Capture Clean Footage", "Deliver Polished Edits That Match Your Vibe"];
 const GEAR = ["iPhone 14 Pro", "DJI Microphone", "Digitec Lighting", "MacBook Pro", "DaVinci Resolve", "CapCut"];

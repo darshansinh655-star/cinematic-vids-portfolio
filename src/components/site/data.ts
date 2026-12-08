@@ -1,51 +1,43 @@
-import w1 from "@/assets/w1.jpg";
-import w2 from "@/assets/w2.jpg";
-import w3 from "@/assets/w3.jpg";
-import w4 from "@/assets/w4.jpg";
-import w5 from "@/assets/w5.jpg";
-import w6 from "@/assets/w6.jpg";
-
 export const PHONE_DISPLAY = "8780461102";
 export const PHONE_HREF = "tel:+918780461102";
 export const EMAIL = "cinematicvids01@gmail.com";
 export const INSTAGRAM_URL = "https://www.instagram.com/cinematic.vids?jplx=NnA5dnNqYWUxdThv";
-export const BTS_URL =
-  "https://drive.google.com/drive/folders/1k2UfvXBESh9_HjINM_-kt0SLMzzdzvrc?usp=sharing";
+export const BTS_URL = "https://drive.google.com/drive/folders/1ilVHP-MSWwFZeP4naiW4J-1mK1ngQPpL";
 /** Paste a hosted .mp4 link here to play a looping video behind the hero. */
 export const HERO_VIDEO_URL = "";
 
-export type Category = "Reels" | "Ads" | "Short Films";
-
-/**
- * How each project plays in the modal:
- * - youtube: the video ID (e.g. "dQw4w9WgXcQ")
- * - instagram: the post or reel URL
- * - file: a direct .mp4 link
- */
-export type VideoSource =
-  | { kind: "youtube"; id: string }
-  | { kind: "instagram"; url: string }
-  | { kind: "file"; url: string };
+export type Category = "Reels" | "Events" | "Short Films" | "Behind the Scenes";
 
 export type Project = {
   title: string;
   category: Category;
-  thumbnail: string;
-  orientation: "landscape" | "portrait";
-  video: VideoSource;
+  vimeoId: string;
 };
 
-const SAMPLE = "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4";
-
-// Replace these with real projects: one entry per card.
+// Edit project titles and categories here. The array order is the "All" order.
 export const PROJECTS: Project[] = [
-  { title: "Streets of Vadodara", category: "Reels", thumbnail: w1, orientation: "portrait", video: { kind: "file", url: SAMPLE } },
-  { title: "Timeless — Watch Campaign", category: "Ads", thumbnail: w2, orientation: "landscape", video: { kind: "file", url: SAMPLE } },
-  { title: "After the Rain", category: "Short Films", thumbnail: w3, orientation: "landscape", video: { kind: "file", url: SAMPLE } },
-  { title: "Morning Pour", category: "Reels", thumbnail: w4, orientation: "portrait", video: { kind: "file", url: SAMPLE } },
-  { title: "Ghats at Dusk", category: "Short Films", thumbnail: w5, orientation: "landscape", video: { kind: "file", url: SAMPLE } },
-  { title: "Lift Off — Sneaker Ad", category: "Ads", thumbnail: w6, orientation: "portrait", video: { kind: "file", url: SAMPLE } },
+  { title: "Project 01", category: "Behind the Scenes", vimeoId: "1253561628" },
+  { title: "Project 02", category: "Behind the Scenes", vimeoId: "1253561627" },
+  { title: "Project 03", category: "Behind the Scenes", vimeoId: "1253561625" },
+  { title: "Project 04", category: "Behind the Scenes", vimeoId: "1253561638" },
+  { title: "Project 05", category: "Reels", vimeoId: "1253561613" },
+  { title: "Project 06", category: "Reels", vimeoId: "1253561629" },
+  { title: "Project 07", category: "Reels", vimeoId: "1253561626" },
+  { title: "Project 08", category: "Reels", vimeoId: "1253561637" },
+  { title: "Project 09", category: "Events", vimeoId: "1253571592" },
+  { title: "Project 10", category: "Short Films", vimeoId: "1253573088" },
+  { title: "Project 11", category: "Short Films", vimeoId: "1253573180" },
 ];
 
-export const FILTERS = ["All", "Reels", "Ads", "Short Films"] as const;
+export const FILTERS = ["All", "Reels", "Events", "Short Films"] as const;
 export type Filter = (typeof FILTERS)[number];
+
+export function projectsForFilter(filter: Filter): Project[] {
+  return filter === "All" ? PROJECTS : PROJECTS.filter((project) => project.category === filter);
+}
+
+export const BTS_PROJECTS = PROJECTS.filter((project) => project.category === "Behind the Scenes");
+
+export function vimeoThumbnail(vimeoId: string): string {
+  return `https://vumbnail.com/${vimeoId}.jpg`;
+}

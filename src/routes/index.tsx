@@ -5,10 +5,11 @@ import { Hero } from "@/components/site/Hero";
 import { Work } from "@/components/site/Work";
 import { Services, Process, Gear, About } from "@/components/site/Sections";
 import { Contact, Footer, ContactFab } from "@/components/site/Contact";
+import { BehindTheScenes } from "@/components/site/BehindTheScenes";
 
 const TITLE = "Mayur | Cinematographer & Video Editor in Vadodara";
 const DESC =
-  "Cinematic Vids by Mayur: cinematography, editing and color grading for reels, ads and short films in Vadodara, India.";
+  "Cinematic Vids by Mayur: cinematography, editing and color grading for reels, events and short films in Vadodara, India.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -71,6 +72,7 @@ function Index() {
         <Gear />
         <About />
         <Contact />
+        <BehindTheScenes />
       </main>
       <Footer />
       <ContactFab />
