@@ -45,3 +45,8 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Project rules
+- Single-page site: sections live in src/components/site/*, composed in src/routes/index.tsx. Why: the user asked for one scrolling page.
+- Portfolio projects, contact links and the hero video URL live only in src/components/site/data.ts. Why: the owner swaps content in one place.
+- Scroll fade-ins use the `.reveal` class observed in index.tsx; above-the-fold content uses `.hero-in` CSS animation so it shows before hydration.
