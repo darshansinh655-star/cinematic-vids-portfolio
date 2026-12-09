@@ -4,12 +4,12 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { vimeoThumbnail, type Project } from "./data";
 import { VimeoPlayer } from "./VimeoPlayer";
 
-function VideoCard({ project, onPlay }: { project: Project; onPlay: () => void }) {
+function VideoCard({ project, fullWidth, onPlay }: { project: Project; fullWidth: boolean; onPlay: () => void }) {
   return (
     <button
       type="button"
       onClick={onPlay}
-      className="group relative block w-full overflow-hidden rounded-md border border-border bg-card text-left transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+      className={`group relative block w-full overflow-hidden rounded-md border border-border bg-card text-left transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring ${fullWidth ? "col-span-2" : ""}`}
       aria-label={`Play ${project.title}`}
     >
       <img
@@ -17,7 +17,7 @@ function VideoCard({ project, onPlay }: { project: Project; onPlay: () => void }
         alt={`${project.title} video thumbnail`}
         loading="lazy"
         decoding="async"
-        className="aspect-[9/16] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        className={`${project.aspectRatio === "16:9" ? "aspect-video" : "aspect-[9/16]"} w-full object-cover transition-transform duration-700 group-hover:scale-105`}
       />
       <span className="absolute inset-0 flex items-center justify-center bg-background/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden>
         <span className="flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow sm:size-16">
@@ -34,23 +34,28 @@ function VideoCard({ project, onPlay }: { project: Project; onPlay: () => void }
   );
 }
 
-export function VideoGallery({ projects }: { projects: Project[] }) {
+export function VideoGallery({ projects, alternating = false }: { projects: Project[]; alternating?: boolean }) {
   const [open, setOpen] = useState<Project | null>(null);
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className={alternating ? "mx-auto grid max-w-[760px] grid-cols-2 gap-3 sm:gap-4" : "grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"}>
         {projects.map((project) => (
-          <VideoCard key={project.vimeoId} project={project} onPlay={() => setOpen(project)} />
+          <VideoCard
+            key={project.vimeoId}
+            project={project}
+            fullWidth={alternating && project.aspectRatio === "16:9"}
+            onPlay={() => setOpen(project)}
+          />
         ))}
       </div>
       <Dialog open={open !== null} onOpenChange={(isOpen) => { if (!isOpen) setOpen(null); }}>
-        <DialogContent className="w-auto max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-md border-border bg-letterbox p-0 sm:max-w-none">
+        <DialogContent className={`w-auto overflow-hidden rounded-md border-border bg-letterbox p-0 sm:max-w-none ${open?.aspectRatio === "16:9" ? "max-w-[90vw]" : "max-w-[calc(100vw-1.5rem)]"}`}>
           {open && (
             <>
               <DialogTitle className="sr-only">{open.title}</DialogTitle>
               <DialogDescription className="sr-only">{open.category} Vimeo video</DialogDescription>
-              <div className="aspect-[9/16] h-[85vh] max-w-[calc(100vw-1.5rem)]">
+              <div className={open.aspectRatio === "16:9" ? "aspect-video w-[min(90vw,150vh)] max-w-6xl" : "aspect-[9/16] h-[85vh] max-w-[calc(100vw-1.5rem)]"}>
                 <VimeoPlayer
                   key={open.vimeoId}
                   vimeoId={open.vimeoId}

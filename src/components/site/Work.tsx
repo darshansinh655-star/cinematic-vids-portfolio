@@ -28,7 +28,7 @@ export function Work() {
         </div>
       </div>
       <div className="reveal mt-10">
-        <VideoGallery projects={list} />
+        <VideoGallery projects={list} alternating={filter === "All"} />
       </div>
     </section>
   );

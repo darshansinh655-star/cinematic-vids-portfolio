@@ -8,16 +8,20 @@ describe("portfolio video rules", () => {
     expect(ids(projectsForFilter("All"))).toEqual([
       "1253561628",
       "1253561627",
+      "1253801195",
       "1253561625",
       "1253561638",
+      "1253801200",
       "1253561613",
       "1253561629",
       "1253561626",
       "1253561637",
       "1253571592",
-      "1253573088",
-      "1253573180",
     ]);
+  });
+
+  it("uses consecutive order numbers to control the All layout", () => {
+    expect(projectsForFilter("All").map((project) => project.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
   });
 
   it("shows only the four requested Reels", () => {
@@ -28,8 +32,13 @@ describe("portfolio video rules", () => {
     expect(ids(projectsForFilter("Events"))).toEqual(["1253571592"]);
   });
 
-  it("shows only the two requested Short Films", () => {
-    expect(ids(projectsForFilter("Short Films"))).toEqual(["1253573088", "1253573180"]);
+  it("shows only the two new Short Films", () => {
+    expect(ids(projectsForFilter("Short Films"))).toEqual(["1253801195", "1253801200"]);
+  });
+
+  it("uses 16:9 only for the two Short Films and 9:16 for every other video", () => {
+    expect(ids(PROJECTS.filter((project) => project.aspectRatio === "16:9"))).toEqual(["1253801195", "1253801200"]);
+    expect(PROJECTS.filter((project) => project.aspectRatio === "9:16")).toHaveLength(9);
   });
 
   it("uses the first four videos for Behind the Scenes and excludes them from the other filters", () => {
