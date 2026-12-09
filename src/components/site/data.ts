@@ -1,3 +1,12 @@
+import t1253561628 from "@/assets/thumb-1253561628.webp.asset.json";
+import t1253561627 from "@/assets/thumb-1253561627.png.asset.json";
+import t1253561625 from "@/assets/thumb-1253561625.png.asset.json";
+import t1253561638 from "@/assets/thumb-1253561638.png.asset.json";
+import t1253561613 from "@/assets/thumb-1253561613.webp.asset.json";
+import t1253561629 from "@/assets/thumb-1253561629.png.asset.json";
+import t1253561626 from "@/assets/thumb-1253561626.webp.asset.json";
+import t1253571592 from "@/assets/thumb-1253571592.webp.asset.json";
+
 export const PHONE_DISPLAY = "8780461102";
 export const PHONE_HREF = "tel:+918780461102";
 export const EMAIL = "cinematicvids01@gmail.com";
@@ -41,6 +50,18 @@ export function projectsForFilter(filter: Filter): Project[] {
 
 export const BTS_PROJECTS = PROJECTS.filter((project) => project.category === "Behind the Scenes");
 
+// Custom thumbnails by Vimeo ID; videos not listed use Vimeo's own thumbnail.
+const CUSTOM_THUMBNAILS: Record<string, string> = {
+  "1253561628": t1253561628.url,
+  "1253561627": t1253561627.url,
+  "1253561625": t1253561625.url,
+  "1253561638": t1253561638.url,
+  "1253561613": t1253561613.url,
+  "1253561629": t1253561629.url,
+  "1253561626": t1253561626.url,
+  "1253571592": t1253571592.url,
+};
+
 export function vimeoThumbnail(vimeoId: string): string {
-  return `https://vumbnail.com/${vimeoId}.jpg`;
+  return CUSTOM_THUMBNAILS[vimeoId] ?? `https://vumbnail.com/${vimeoId}.jpg`;
 }
