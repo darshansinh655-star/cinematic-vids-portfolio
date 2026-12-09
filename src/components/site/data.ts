@@ -15,18 +15,19 @@ export type Project = {
   order: number;
 };
 
-// Edit project titles and categories here. The order field controls the "All" layout.
+// Edit project titles and categories here. The order field controls the "All" layout,
+// and titles are numbered to match that display order (Project 01 shows first).
 export const PROJECTS: Project[] = [
   { title: "Project 01", category: "Behind the Scenes", vimeoId: "1253561628", aspectRatio: "9:16", order: 1 },
   { title: "Project 02", category: "Behind the Scenes", vimeoId: "1253561627", aspectRatio: "9:16", order: 2 },
-  { title: "Project 03", category: "Behind the Scenes", vimeoId: "1253561625", aspectRatio: "9:16", order: 4 },
-  { title: "Project 04", category: "Behind the Scenes", vimeoId: "1253561638", aspectRatio: "9:16", order: 5 },
-  { title: "Project 05", category: "Reels", vimeoId: "1253561613", aspectRatio: "9:16", order: 7 },
-  { title: "Project 06", category: "Reels", vimeoId: "1253561629", aspectRatio: "9:16", order: 8 },
-  { title: "Project 07", category: "Reels", vimeoId: "1253561626", aspectRatio: "9:16", order: 9 },
-  { title: "Project 08", category: "Events", vimeoId: "1253571592", aspectRatio: "9:16", order: 10 },
-  { title: "Project 10", category: "Short Films", vimeoId: "1253801195", aspectRatio: "16:9", order: 3 },
-  { title: "Project 11", category: "Short Films", vimeoId: "1253801200", aspectRatio: "16:9", order: 6 },
+  { title: "Project 04", category: "Behind the Scenes", vimeoId: "1253561625", aspectRatio: "9:16", order: 4 },
+  { title: "Project 05", category: "Behind the Scenes", vimeoId: "1253561638", aspectRatio: "9:16", order: 5 },
+  { title: "Project 07", category: "Reels", vimeoId: "1253561613", aspectRatio: "9:16", order: 7 },
+  { title: "Project 08", category: "Reels", vimeoId: "1253561629", aspectRatio: "9:16", order: 8 },
+  { title: "Project 09", category: "Reels", vimeoId: "1253561626", aspectRatio: "9:16", order: 9 },
+  { title: "Project 10", category: "Events", vimeoId: "1253571592", aspectRatio: "9:16", order: 10 },
+  { title: "Project 03", category: "Short Films", vimeoId: "1253801195", aspectRatio: "16:9", order: 3 },
+  { title: "Project 06", category: "Short Films", vimeoId: "1253801200", aspectRatio: "16:9", order: 6 },
 ];
 
 export const FILTERS = ["All", "Reels", "Events", "Short Films"] as const;

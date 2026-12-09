@@ -8,3 +8,4 @@
 - [x] Add the All-only alternating two-column layout and 16:9 modal player.
 - [x] Remove the Behind the Scenes Drive button and link.
 - [x] Update rule tests and verify the revised galleries.
+- [x] Renumber project titles 01-10 to match the All-layout display order.

@@ -23,6 +23,21 @@ describe("portfolio video rules", () => {
     expect(projectsForFilter("All").map((project) => project.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 
+  it("numbers titles to match the order they appear in the All layout", () => {
+    expect(projectsForFilter("All").map((project) => project.title)).toEqual([
+      "Project 01",
+      "Project 02",
+      "Project 03",
+      "Project 04",
+      "Project 05",
+      "Project 06",
+      "Project 07",
+      "Project 08",
+      "Project 09",
+      "Project 10",
+    ]);
+  });
+
   it("shows only the three requested Reels", () => {
     expect(ids(projectsForFilter("Reels"))).toEqual(["1253561613", "1253561629", "1253561626"]);
   });
