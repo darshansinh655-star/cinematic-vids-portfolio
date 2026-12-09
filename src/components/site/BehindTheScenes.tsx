@@ -1,6 +1,5 @@
-import { ExternalLink } from "lucide-react";
 import banner from "@/assets/bts-banner.jpg";
-import { BTS_PROJECTS, BTS_URL } from "./data";
+import { BTS_PROJECTS } from "./data";
 import { VideoGallery } from "./VideoGallery";
 
 export function BehindTheScenes() {
@@ -21,16 +20,6 @@ export function BehindTheScenes() {
       </div>
       <div className="reveal mt-8">
         <VideoGallery projects={BTS_PROJECTS} />
-      </div>
-      <div className="reveal mt-10 text-center">
-        <a
-          href={BTS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-primary px-6 py-3 font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-        >
-          Watch Behind-the-Scenes <ExternalLink className="size-4" aria-hidden />
-        </a>
       </div>
     </section>
   );
