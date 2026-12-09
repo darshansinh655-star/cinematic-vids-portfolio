@@ -4,7 +4,7 @@ import { BTS_PROJECTS, PROJECTS, projectsForFilter } from "@/components/site/dat
 const ids = (projects: typeof PROJECTS) => projects.map((project) => project.vimeoId);
 
 describe("portfolio video rules", () => {
-  it("shows all 11 videos in the requested order", () => {
+  it("shows all 10 videos in the requested order", () => {
     expect(ids(projectsForFilter("All"))).toEqual([
       "1253561628",
       "1253561627",
@@ -15,17 +15,16 @@ describe("portfolio video rules", () => {
       "1253561613",
       "1253561629",
       "1253561626",
-      "1253561637",
       "1253571592",
     ]);
   });
 
   it("uses consecutive order numbers to control the All layout", () => {
-    expect(projectsForFilter("All").map((project) => project.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    expect(projectsForFilter("All").map((project) => project.order)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 
-  it("shows only the four requested Reels", () => {
-    expect(ids(projectsForFilter("Reels"))).toEqual(["1253561613", "1253561629", "1253561626", "1253561637"]);
+  it("shows only the three requested Reels", () => {
+    expect(ids(projectsForFilter("Reels"))).toEqual(["1253561613", "1253561629", "1253561626"]);
   });
 
   it("shows only the requested Event", () => {
@@ -38,7 +37,7 @@ describe("portfolio video rules", () => {
 
   it("uses 16:9 only for the two Short Films and 9:16 for every other video", () => {
     expect(ids(PROJECTS.filter((project) => project.aspectRatio === "16:9"))).toEqual(["1253801195", "1253801200"]);
-    expect(PROJECTS.filter((project) => project.aspectRatio === "9:16")).toHaveLength(9);
+    expect(PROJECTS.filter((project) => project.aspectRatio === "9:16")).toHaveLength(8);
   });
 
   it("uses the first four videos for Behind the Scenes and excludes them from the other filters", () => {

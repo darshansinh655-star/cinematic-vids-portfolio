@@ -24,8 +24,7 @@ export const PROJECTS: Project[] = [
   { title: "Project 05", category: "Reels", vimeoId: "1253561613", aspectRatio: "9:16", order: 7 },
   { title: "Project 06", category: "Reels", vimeoId: "1253561629", aspectRatio: "9:16", order: 8 },
   { title: "Project 07", category: "Reels", vimeoId: "1253561626", aspectRatio: "9:16", order: 9 },
-  { title: "Project 08", category: "Reels", vimeoId: "1253561637", aspectRatio: "9:16", order: 10 },
-  { title: "Project 09", category: "Events", vimeoId: "1253571592", aspectRatio: "9:16", order: 11 },
+  { title: "Project 08", category: "Events", vimeoId: "1253571592", aspectRatio: "9:16", order: 10 },
   { title: "Project 10", category: "Short Films", vimeoId: "1253801195", aspectRatio: "16:9", order: 3 },
   { title: "Project 11", category: "Short Films", vimeoId: "1253801200", aspectRatio: "16:9", order: 6 },
 ];
